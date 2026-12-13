@@ -54,15 +54,15 @@ class MainActivity : AppCompatActivity() {
                     window.clearFlags(android.view.WindowManager.LayoutParams.FLAG_SECURE)
                 }
             }
-            AmoraTheme {
-                AmoraApp()
+            OrbitTheme {
+                OrbitApp()
             }
         }
     }
 }
 
 @Composable
-fun AmoraApp() {
+fun OrbitApp() {
     val nav = rememberNavController()
     val go: (String) -> Unit = { route -> nav.navigate(route) }
     val back: () -> Unit = { nav.popBackStack() }

@@ -222,7 +222,7 @@ fun ChatsScreen(onOpenChat: (String) -> Unit, go: (String) -> Unit = {}) {
                     Text("No chats yet", fontWeight = FontWeight.ExtraBold, fontSize = 15.sp, color = Ink)
                     Spacer(Modifier.height(6.dp))
                     Text(
-                        "Demo accounts have been removed. Find real people in Live chat or invite friends to Amora.",
+                        "Demo accounts have been removed. Find real people in Live chat or invite friends to Orbit.",
                         fontSize = 11.sp, color = Txt3, lineHeight = 17.sp,
                         textAlign = androidx.compose.ui.text.style.TextAlign.Center
                     )
@@ -567,7 +567,7 @@ fun ConversationScreen(chatId: String, onBack: () -> Unit, go: (String) -> Unit 
                         ActionChip(Icons.Filled.ContentCopy, "Copy") {
                             try {
                                 val cb = ctx.getSystemService(android.content.ClipboardManager::class.java)
-                                cb.setPrimaryClip(android.content.ClipData.newPlainText("Amora message", pm.text))
+                                cb.setPrimaryClip(android.content.ClipData.newPlainText("Orbit message", pm.text))
                                 android.widget.Toast.makeText(ctx, "Message copied", android.widget.Toast.LENGTH_SHORT).show()
                             } catch (_: Exception) {}
                             pickerFor = -1

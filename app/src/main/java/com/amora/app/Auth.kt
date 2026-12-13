@@ -25,6 +25,7 @@ import androidx.compose.material.icons.filled.AlternateEmail
 import androidx.compose.material.icons.filled.ArrowBack
 import androidx.compose.material.icons.filled.Email
 import androidx.compose.material.icons.filled.Favorite
+import androidx.compose.material.icons.filled.Public
 import androidx.compose.material.icons.filled.Fingerprint
 import androidx.compose.material.icons.filled.PhotoCamera
 import androidx.compose.material.icons.filled.Verified
@@ -142,7 +143,7 @@ fun AuthScreen(
         Box(
             Modifier.size(52.dp).clip(RoundedCornerShape(17.dp)).background(AuroraGradient),
             contentAlignment = Alignment.Center
-        ) { Icon(Icons.Filled.Favorite, null, tint = Color.White, modifier = Modifier.size(26.dp)) }
+        ) { Icon(Icons.Filled.Public, null, tint = Color.White, modifier = Modifier.size(26.dp)) }
         Spacer(Modifier.height(18.dp))
         Text(
             if (signup) "Create your\naccount" else "Welcome\nback",
@@ -442,14 +443,14 @@ fun VerifyScreen(onDone: () -> Unit) {
     }
 }
 
-/* ---------- App lock: fingerprint required to open Amora ---------- */
+/* ---------- App lock: fingerprint required to open Orbit ---------- */
 
 @Composable
 fun AppLockScreen(onUnlocked: () -> Unit) {
     val ctx = androidx.compose.ui.platform.LocalContext.current
     var error by remember { mutableStateOf("") }
     androidx.compose.runtime.LaunchedEffect(Unit) {
-        runBiometric(ctx, "Unlock Amora", onOk = onUnlocked, onFail = { msg -> error = msg })
+        runBiometric(ctx, "Unlock Orbit", onOk = onUnlocked, onFail = { msg -> error = msg })
     }
     Column(
         Modifier.fillMaxSize().background(NightGradient).statusBarsPadding().navigationBarsPadding().padding(28.dp),
@@ -461,7 +462,7 @@ fun AppLockScreen(onUnlocked: () -> Unit) {
             contentAlignment = Alignment.Center
         ) { Icon(Icons.Filled.Fingerprint, null, tint = Color.White, modifier = Modifier.size(40.dp)) }
         Spacer(Modifier.height(20.dp))
-        Text("Amora is locked", color = Color.White, fontSize = 21.sp, fontWeight = FontWeight.ExtraBold)
+        Text("Orbit is locked", color = Color.White, fontSize = 21.sp, fontWeight = FontWeight.ExtraBold)
         Spacer(Modifier.height(6.dp))
         Text("Unlock with your fingerprint, face or screen lock", color = Color.White.copy(alpha = 0.75f), fontSize = 12.sp)
         if (error.isNotEmpty()) {
@@ -470,7 +471,7 @@ fun AppLockScreen(onUnlocked: () -> Unit) {
         }
         Spacer(Modifier.height(22.dp))
         GradientButton("Unlock", Modifier.fillMaxWidth(), onClick = {
-            runBiometric(ctx, "Unlock Amora", onOk = onUnlocked, onFail = { msg -> error = msg })
+            runBiometric(ctx, "Unlock Orbit", onOk = onUnlocked, onFail = { msg -> error = msg })
         })
         Spacer(Modifier.weight(1f))
     }
@@ -489,7 +490,7 @@ fun AppLockToggle() {
         Column(Modifier.weight(1f)) {
             Text("App lock — fingerprint", fontWeight = FontWeight.ExtraBold, fontSize = 12.sp)
             Text(
-                if (on) "Fingerprint needed every time Amora opens" else "Off — anyone with your phone can open Amora",
+                if (on) "Fingerprint needed every time Orbit opens" else "Off — anyone with your phone can open Orbit",
                 fontSize = 10.sp, color = Txt3
             )
         }

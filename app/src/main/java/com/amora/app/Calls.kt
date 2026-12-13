@@ -304,7 +304,7 @@ fun IncomingCallScreen(userId: String = "1", onAccept: () -> Unit, onDecline: ()
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
             Spacer(Modifier.height(30.dp))
-            EncryptedChip("End-to-end encrypted · Amora Video")
+            EncryptedChip("End-to-end encrypted · Orbit Video")
             Spacer(Modifier.height(40.dp))
             Box(contentAlignment = Alignment.Center) {
                 val t = rememberInfiniteTransition(label = "ring")

@@ -246,7 +246,7 @@ fun SignupScreen(onNext: () -> Unit, onBack: () -> Unit) {
                 .clip(RoundedCornerShape(17.dp))
                 .background(AuroraGradient),
             contentAlignment = Alignment.Center
-        ) { Icon(Icons.Filled.Favorite, null, tint = Color.White, modifier = Modifier.size(26.dp)) }
+        ) { Icon(Icons.Filled.Public, null, tint = Color.White, modifier = Modifier.size(26.dp)) }
         Spacer(Modifier.height(20.dp))
         Text("Create your\naccount", fontSize = 27.sp, fontWeight = FontWeight.ExtraBold, lineHeight = 33.sp)
         Spacer(Modifier.height(8.dp))
@@ -355,9 +355,9 @@ fun OtpScreen(onNext: () -> Unit, onBack: () -> Unit) {
             )
             val n = androidx.core.app.NotificationCompat.Builder(octx, "amora_otp")
                 .setSmallIcon(android.R.drawable.ic_lock_idle_lock)
-                .setContentTitle("Amora verification code")
+                .setContentTitle("Orbit verification code")
                 .setContentText("Your code is $c")
-                .setStyle(androidx.core.app.NotificationCompat.BigTextStyle().bigText("Your code is $c — enter it in Amora to verify this phone."))
+                .setStyle(androidx.core.app.NotificationCompat.BigTextStyle().bigText("Your code is $c — enter it in Orbit to verify this phone."))
                 .setPriority(androidx.core.app.NotificationCompat.PRIORITY_HIGH)
                 .setAutoCancel(true)
                 .build()
@@ -515,7 +515,7 @@ fun MatchScreen(onHello: () -> Unit, onBack: () -> Unit) {
                     .background(AuroraGradient)
                     .border(4.dp, Color.White, CircleShape),
                 contentAlignment = Alignment.Center
-            ) { Icon(Icons.Filled.Favorite, null, tint = Color.White, modifier = Modifier.size(26.dp)) }
+            ) { Icon(Icons.Filled.Public, null, tint = Color.White, modifier = Modifier.size(26.dp)) }
         }
         Spacer(Modifier.height(26.dp))
         Text("It's a match!", color = Color.White, fontSize = 34.sp, fontWeight = FontWeight.ExtraBold)
@@ -764,7 +764,7 @@ fun ReelsScreen(onBack: () -> Unit, go: (String) -> Unit = {}) {
                             modifier = Modifier.size(24.dp).clickable {
                                 val it2 = android.content.Intent(android.content.Intent.ACTION_SEND).apply {
                                     type = "text/plain"
-                                    putExtra(android.content.Intent.EXTRA_TEXT, "Watch this on Amora \uD83D\uDC9C https://github.com/shakil603/My-love/releases/latest")
+                                    putExtra(android.content.Intent.EXTRA_TEXT, "Watch this on Orbit \uD83D\uDC9C https://github.com/shakil603/My-love/releases/latest")
                                 }
                                 rctx.startActivity(android.content.Intent.createChooser(it2, "Share"))
                             }

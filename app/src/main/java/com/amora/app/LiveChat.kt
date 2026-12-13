@@ -171,7 +171,7 @@ fun LiveHubScreen(onBack: () -> Unit, go: (String) -> Unit) {
                     Column(Modifier.weight(1f)) {
                         Text("Global room", color = Color.White, fontSize = 16.sp, fontWeight = FontWeight.ExtraBold)
                         Text(
-                            "Everyone running Amora, anywhere on Earth",
+                            "Everyone running Orbit, anywhere on Earth",
                             color = Color.White.copy(alpha = 0.85f), fontSize = 11.sp, fontWeight = FontWeight.Medium
                         )
                     }
@@ -224,7 +224,7 @@ fun LiveHubScreen(onBack: () -> Unit, go: (String) -> Unit) {
                 Icon(Icons.Filled.Group, null, tint = Color(0xFF10B981), modifier = Modifier.size(16.dp))
                 Spacer(Modifier.width(8.dp))
                 Text(
-                    "100% open source: Eclipse Paho client + MQTT network. Works between real devices worldwide — install Amora on two phones and chat live. The broker can be self-hosted or run on your own device.",
+                    "100% open source: Eclipse Paho client + MQTT network. Works between real devices worldwide — install Orbit on two phones and chat live. The broker can be self-hosted or run on your own device.",
                     fontSize = 10.sp, fontWeight = FontWeight.Bold, color = Color(0xFF047857), lineHeight = 15.sp
                 )
             }

@@ -121,7 +121,7 @@ fun UserProfileScreen(userId: String, onBack: () -> Unit, go: (String) -> Unit =
                                             type = "text/plain"
                                             putExtra(
                                                 android.content.Intent.EXTRA_TEXT,
-                                                "Check out ${u.name} (${u.handle}) on Amora \uD83D\uDC9C amora://profile/${u.id} · Get the app: https://github.com/shakil603/My-love/releases/latest"
+                                                "Check out ${u.name} (${u.handle}) on Orbit \uD83D\uDC9C orbit://profile/${u.id} · Get the app: https://github.com/shakil603/My-love/releases/latest"
                                             )
                                         }
                                         mctx.startActivity(android.content.Intent.createChooser(share, "Share profile"))
@@ -136,7 +136,7 @@ fun UserProfileScreen(userId: String, onBack: () -> Unit, go: (String) -> Unit =
                                     try {
                                         val cb = mctx.getSystemService(android.content.ClipboardManager::class.java)
                                         cb.setPrimaryClip(
-                                            android.content.ClipData.newPlainText("Amora profile", "amora://profile/${u.id}")
+                                            android.content.ClipData.newPlainText("Orbit profile", "orbit://profile/${u.id}")
                                         )
                                         android.widget.Toast.makeText(mctx, "Profile link copied", android.widget.Toast.LENGTH_SHORT).show()
                                     } catch (_: Exception) {}
@@ -382,8 +382,8 @@ fun EditProfileScreen(onBack: () -> Unit) {
     }
     var name by remember { mutableStateOf(Store.get(ctx, "pname", "Shakil Rahman")) }
     var handle by remember { mutableStateOf(Store.get(ctx, "phandle", "@shakil")) }
-    var bio by remember { mutableStateOf(Store.get(ctx, "pbio", "Builder of Amora · dreaming big from Mymensingh \uD83C\uDF0C")) }
-    var work by remember { mutableStateOf(Store.get(ctx, "pwork", "Founder · Amora")) }
+    var bio by remember { mutableStateOf(Store.get(ctx, "pbio", "Builder of Orbit · dreaming big from Mymensingh \uD83C\uDF0C")) }
+    var work by remember { mutableStateOf(Store.get(ctx, "pwork", "Founder · Orbit")) }
     var location by remember { mutableStateOf(Store.get(ctx, "ploc", "Mymensingh, Bangladesh")) }
     Column(Modifier.fillMaxSize().background(Paper)) {
         ScreenHeader(androidx.compose.ui.res.stringResource(R.string.edit_profile), onBack)

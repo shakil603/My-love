@@ -236,7 +236,7 @@ fun PermissionsScreen(onDone: () -> Unit) {
         Text("Allow permissions", fontSize = 24.sp, fontWeight = FontWeight.ExtraBold, color = Ink)
         Spacer(Modifier.height(6.dp))
         Text(
-            "Amora works worldwide — these Android permissions unlock calls, voice, media and nearby features. You stay in control.",
+            "Orbit works worldwide — these Android permissions unlock calls, voice, media and nearby features. You stay in control.",
             fontSize = 12.sp, color = Txt2, lineHeight = 18.sp, fontWeight = FontWeight.Medium,
             textAlign = androidx.compose.ui.text.style.TextAlign.Center
         )

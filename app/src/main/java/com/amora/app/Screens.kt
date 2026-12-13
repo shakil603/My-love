@@ -34,6 +34,7 @@ import androidx.compose.material.icons.filled.Event
 import androidx.compose.material.icons.filled.Group
 import androidx.compose.material.icons.filled.MoreVert
 import androidx.compose.material.icons.filled.PhotoCamera
+import androidx.compose.material.icons.filled.Public
 import androidx.compose.material.icons.filled.PhotoLibrary
 import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.ChatBubbleOutline
@@ -168,7 +169,7 @@ fun OnboardingScreen(onCreate: () -> Unit, onLogin: () -> Unit, onLanguage: () -
                     .background(AuroraGradient),
                 contentAlignment = Alignment.Center
             ) {
-                Icon(Icons.Filled.Favorite, null, tint = Color.White, modifier = Modifier.size(28.dp))
+                Icon(Icons.Filled.Public, null, tint = Color.White, modifier = Modifier.size(28.dp))
             }
             Spacer(Modifier.height(22.dp))
             Text(
@@ -391,7 +392,7 @@ fun PostCard(post: Post, go: (String) -> Unit = {}) {
                                     android.widget.Toast.makeText(dctx, "Downloading to Downloads folder…", android.widget.Toast.LENGTH_SHORT).show()
                                 } else {
                                     val cb = dctx.getSystemService(android.content.ClipboardManager::class.java)
-                                    cb.setPrimaryClip(android.content.ClipData.newPlainText("Amora post", post.text))
+                                    cb.setPrimaryClip(android.content.ClipData.newPlainText("Orbit post", post.text))
                                     android.widget.Toast.makeText(dctx, "Post saved to clipboard ✓", android.widget.Toast.LENGTH_SHORT).show()
                                 }
                             } catch (_: Exception) {}
@@ -773,7 +774,7 @@ fun ProfileScreen(go: (String) -> Unit = {}) {
                                             type = "text/plain"
                                             putExtra(
                                                 android.content.Intent.EXTRA_TEXT,
-                                                "I'm on Amora as $pname ($phandle) \uD83D\uDC9C amora://profile/me · Get the app: https://github.com/shakil603/My-love/releases/latest"
+                                                "I'm on Orbit as $pname ($phandle) \uD83D\uDC9C orbit://profile/me · Get the app: https://github.com/shakil603/My-love/releases/latest"
                                             )
                                         }
                                         ctx.startActivity(android.content.Intent.createChooser(share, "Share profile"))
@@ -786,7 +787,7 @@ fun ProfileScreen(go: (String) -> Unit = {}) {
                                     pmenu = false
                                     try {
                                         val cb = ctx.getSystemService(android.content.ClipboardManager::class.java)
-                                        cb.setPrimaryClip(android.content.ClipData.newPlainText("Amora profile", "amora://profile/$phandle"))
+                                        cb.setPrimaryClip(android.content.ClipData.newPlainText("Orbit profile", "orbit://profile/$phandle"))
                                         android.widget.Toast.makeText(ctx, "Profile link copied", android.widget.Toast.LENGTH_SHORT).show()
                                     } catch (_: Exception) {}
                                 }
@@ -900,10 +901,10 @@ fun ProfileScreen(go: (String) -> Unit = {}) {
                                     type = "text/plain"
                                     putExtra(
                                         android.content.Intent.EXTRA_TEXT,
-                                        "Join me on Amora \uD83D\uDC9C — messaging, dating & social in one app: https://github.com/shakil603/My-love/releases/latest"
+                                        "Join me on Orbit \uD83D\uDC9C — messaging, dating & social in one app: https://github.com/shakil603/My-love/releases/latest"
                                     )
                                 }
-                                ctx.startActivity(android.content.Intent.createChooser(share, "Share Amora"))
+                                ctx.startActivity(android.content.Intent.createChooser(share, "Share Orbit"))
                             }
                             .padding(vertical = 15.dp),
                         contentAlignment = Alignment.Center
