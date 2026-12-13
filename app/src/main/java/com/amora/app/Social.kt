@@ -278,7 +278,23 @@ fun SavedPostsScreen(onBack: () -> Unit) {
     Column(Modifier.fillMaxSize().background(Paper)) {
         ScreenHeader(androidx.compose.ui.res.stringResource(R.string.saved), onBack, sub = "Only you can see what you save")
         Column(Modifier.verticalScroll(rememberScrollState()).padding(horizontal = 16.dp)) {
-            for (row in (Mock.user("1").photos + Mock.user("5").photos).take(9).chunked(3)) {
+            if (!DemoX.on.value) {
+                Column(
+                    Modifier.fillMaxWidth().padding(vertical = 60.dp),
+                    horizontalAlignment = Alignment.CenterHorizontally
+                ) {
+                    Text("\uD83D\uDD16", fontSize = 38.sp)
+                    Spacer(Modifier.height(12.dp))
+                    Text("Nothing saved yet", fontWeight = FontWeight.ExtraBold, fontSize = 15.sp, color = Ink)
+                    Spacer(Modifier.height(6.dp))
+                    Text(
+                        "Posts and files you save will appear here — only visible to you.",
+                        fontSize = 11.sp, color = Txt3,
+                        textAlign = androidx.compose.ui.text.style.TextAlign.Center
+                    )
+                }
+            }
+            for (row in (if (DemoX.on.value) (Mock.user("1").photos + Mock.user("5").photos).take(9) else emptyList()).chunked(3)) {
                 Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(5.dp)) {
                     row.forEach { url ->
                         AsyncImage(
@@ -290,10 +306,12 @@ fun SavedPostsScreen(onBack: () -> Unit) {
                 }
                 Spacer(Modifier.height(5.dp))
             }
-            Spacer(Modifier.height(10.dp))
-            FileChip("Launch-Playbook-2026.pdf", "Saved from Daniel · 40 pages")
-            Spacer(Modifier.height(6.dp))
-            FileChip("Trip-Itinerary-Bali.pdf", "Saved from chat · 12 pages")
+            if (DemoX.on.value) {
+                Spacer(Modifier.height(10.dp))
+                FileChip("Launch-Playbook-2026.pdf", "Saved from Daniel · 40 pages")
+                Spacer(Modifier.height(6.dp))
+                FileChip("Trip-Itinerary-Bali.pdf", "Saved from chat · 12 pages")
+            }
             Spacer(Modifier.height(20.dp))
         }
     }
@@ -305,7 +323,7 @@ private data class Evt(val day: String, val month: String, val title: String, va
 
 @Composable
 fun EventsScreen(onBack: () -> Unit) {
-    val events = listOf(
+    val events = if (!DemoX.on.value) emptyList() else listOf(
         Evt("14", "NOV", "Design & Chill — Dhaka meetup", "Gulshan Social House · 6:30 PM", "48 going"),
         Evt("21", "NOV", "Orbit Creators Live Q&A", "Online · Orbit Live", "1.2k going"),
         Evt("28", "NOV", "Weekend hiking — Sajek trail", "Meet at Khagrachari point", "23 going"),
@@ -314,6 +332,24 @@ fun EventsScreen(onBack: () -> Unit) {
     Column(Modifier.fillMaxSize().background(Paper)) {
         ScreenHeader(androidx.compose.ui.res.stringResource(R.string.events), onBack, sub = "From your groups and interests")
         LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(horizontal = 16.dp, vertical = 6.dp)) {
+            if (events.isEmpty()) {
+                item {
+                    Column(
+                        Modifier.fillMaxWidth().padding(horizontal = 24.dp, vertical = 60.dp),
+                        horizontalAlignment = Alignment.CenterHorizontally
+                    ) {
+                        Text("\uD83D\uDCC5", fontSize = 38.sp)
+                        Spacer(Modifier.height(12.dp))
+                        Text("No events yet", fontWeight = FontWeight.ExtraBold, fontSize = 15.sp, color = Ink)
+                        Spacer(Modifier.height(6.dp))
+                        Text(
+                            "Events from your groups and interests will show up here.",
+                            fontSize = 11.sp, color = Txt3,
+                            textAlign = androidx.compose.ui.text.style.TextAlign.Center
+                        )
+                    }
+                }
+            }
             items(events.size) { i ->
                 val e = events[i]
                 var joined by remember { androidx.compose.runtime.mutableStateOf(false) }

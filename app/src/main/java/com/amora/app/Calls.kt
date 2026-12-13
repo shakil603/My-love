@@ -257,7 +257,7 @@ fun VideoCallScreen(userId: String = "1", onBack: () -> Unit) {
                 }
                 Spacer(Modifier.width(10.dp))
                 AsyncImage(
-                    model = "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=300",
+                    model = Store.avatar(androidx.compose.ui.platform.LocalContext.current),
                     contentDescription = "You", contentScale = ContentScale.Crop,
                     modifier = Modifier
                         .size(width = 92.dp, height = 126.dp)

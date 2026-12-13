@@ -476,6 +476,10 @@ fun OtpScreen(onNext: () -> Unit, onBack: () -> Unit) {
 
 @Composable
 fun MatchScreen(onHello: () -> Unit, onBack: () -> Unit) {
+    if (!DemoX.on.value) {
+        androidx.compose.runtime.LaunchedEffect(Unit) { onBack() }
+        return
+    }
     Column(
         Modifier
             .fillMaxSize()
@@ -547,6 +551,31 @@ fun StoryScreen(onBack: () -> Unit) {
     val stctx = androidx.compose.ui.platform.LocalContext.current
     var reply by remember { mutableStateOf("") }
     var sent by remember { mutableStateOf(false) }
+    if (!DemoX.on.value) {
+        Box(Modifier.fillMaxSize().background(Color.Black), contentAlignment = Alignment.Center) {
+            Column(horizontalAlignment = Alignment.CenterHorizontally, modifier = Modifier.padding(32.dp)) {
+                Text("\u2728", fontSize = 40.sp)
+                Spacer(Modifier.height(12.dp))
+                Text("No stories yet", color = Color.White, fontWeight = FontWeight.ExtraBold, fontSize = 16.sp)
+                Spacer(Modifier.height(6.dp))
+                Text(
+                    "Stories from real people will play here.",
+                    color = Color.White.copy(alpha = 0.7f), fontSize = 11.sp,
+                    textAlign = androidx.compose.ui.text.style.TextAlign.Center
+                )
+                Spacer(Modifier.height(18.dp))
+                Text(
+                    "Go back", color = Color.White, fontSize = 12.sp, fontWeight = FontWeight.ExtraBold,
+                    modifier = Modifier
+                        .clip(RoundedCornerShape(50))
+                        .background(Color.White.copy(alpha = 0.18f))
+                        .clickable(onClick = onBack)
+                        .padding(horizontal = 18.dp, vertical = 10.dp)
+                )
+            }
+        }
+        return
+    }
     Box(Modifier.fillMaxSize().background(Color.Black)) {
         AsyncImage(
             model = "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=700",
@@ -1033,14 +1062,30 @@ fun CommentsScreen(onBack: () -> Unit) {
     Column(Modifier.fillMaxSize().background(Paper).statusBarsPadding().navigationBarsPadding()) {
         val ctx = androidx.compose.ui.platform.LocalContext.current
         val myName = remember { Store.get(ctx, "pname", "Shakil Rahman") }
-        val comments = remember { androidx.compose.runtime.mutableStateListOf(
+        val comments = remember { androidx.compose.runtime.mutableStateListOf<Triple<String, String, Pair<String, String>>>().apply {
+            if (DemoX.on.value) addAll(listOf(
                 Triple("Rafi Ahmed", "This light is unreal \uD83D\uDE0D Which lens did you use?", "2 h · ❤ 48" to "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=200"),
                 Triple("Sofia Martínez (Author)", "@Rafi 35mm f/1.4 — golden hour did the rest ✨", "1 h · ❤ 21" to "https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=200"),
                 Triple("Yuki Tanaka", "Adding Costa Brava to my list right now \uD83E\uDDF3", "58 m · ❤ 12" to "https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=200"),
                 Triple("Omar Haddad", "\uD83D\uDCCE attached my edit preset pack for this vibe", "31 m · ❤ 34" to "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=200")
-            ) }
+            ))
+        } }
         ScreenHeader("Comments · ${comments.size}", onBack)
         LazyColumn(Modifier.weight(1f), contentPadding = PaddingValues(16.dp)) {
+            if (comments.isEmpty()) {
+                item {
+                    Column(
+                        Modifier.fillMaxWidth().padding(horizontal = 24.dp, vertical = 50.dp),
+                        horizontalAlignment = Alignment.CenterHorizontally
+                    ) {
+                        Text("\uD83D\uDCAD", fontSize = 36.sp)
+                        Spacer(Modifier.height(10.dp))
+                        Text("No comments yet", fontWeight = FontWeight.ExtraBold, fontSize = 14.sp, color = Ink)
+                        Spacer(Modifier.height(5.dp))
+                        Text("Be the first to say something nice.", fontSize = 11.sp, color = Txt3)
+                    }
+                }
+            }
             items(comments.size) { i ->
                 val (name, text, metaAv) = comments[i]
                 Row(Modifier.padding(vertical = 8.dp)) {

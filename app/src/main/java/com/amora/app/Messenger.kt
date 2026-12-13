@@ -331,6 +331,20 @@ fun ConversationScreen(chatId: String, onBack: () -> Unit, go: (String) -> Unit 
         listState.animateScrollToItem(msgs.size + if (typing) 1 else 0)
     }
 
+    val photoPicker = androidx.activity.compose.rememberLauncherForActivityResult(
+        androidx.activity.result.contract.ActivityResultContracts.OpenDocument()
+    ) { uri ->
+        if (uri != null) {
+            try {
+                ctx.contentResolver.takePersistableUriPermission(uri, android.content.Intent.FLAG_GRANT_READ_URI_PERMISSION)
+            } catch (_: Exception) {}
+            msgs.add(Message(true, image = uri.toString(), time = "now", quoted = replyTo?.text))
+            replyTo = null
+            showAttach = false
+            sendCount++
+        }
+    }
+
     fun send(msg: Message) {
         msgs.add(msg)
         if (msg.mine && msg.text != null) Store.appendChat(ctx, chatId, msg.text)
@@ -646,9 +660,7 @@ fun ConversationScreen(chatId: String, onBack: () -> Unit, go: (String) -> Unit 
                     .padding(horizontal = 14.dp, vertical = 8.dp),
                 horizontalArrangement = Arrangement.SpaceEvenly
             ) {
-                AttachOption(Icons.Filled.PhotoCamera, "Photo") {
-                    send(Message(true, image = "https://images.unsplash.com/photo-1501785888041-af3ef285b470?w=500", time = "now", quoted = replyTo?.text))
-                }
+                AttachOption(Icons.Filled.PhotoCamera, "Photo") { photoPicker.launch(arrayOf("image/*")) }
                 AttachOption(Icons.Filled.PictureAsPdf, "PDF") {
                     send(Message(true, fileName = "shared-notes.pdf", fileMeta = "6 pages · 1.1 MB · preview ✓", time = "now"))
                 }

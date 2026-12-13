@@ -33,6 +33,7 @@ import androidx.compose.material.icons.filled.Download
 import androidx.compose.material.icons.filled.Event
 import androidx.compose.material.icons.filled.Group
 import androidx.compose.material.icons.filled.MoreVert
+import androidx.compose.material.icons.filled.Person
 import androidx.compose.material.icons.filled.PhotoCamera
 import androidx.compose.material.icons.filled.Public
 import androidx.compose.material.icons.filled.PhotoLibrary
@@ -87,7 +88,14 @@ fun Avatar(url: String, size: Int, ringed: Boolean = false) {
             .padding(4.dp)
             .clip(CircleShape)
     } else base
-    AsyncImage(
+    if (url.isBlank()) {
+        Box(mod.background(AuroraGradient), contentAlignment = Alignment.Center) {
+            Icon(
+                Icons.Filled.Person, null, tint = Color.White,
+                modifier = Modifier.size((size * 0.55).dp)
+            )
+        }
+    } else AsyncImage(
         model = url,
         contentDescription = null,
         contentScale = ContentScale.Crop,
@@ -686,11 +694,18 @@ fun SpacesScreen(go: (String) -> Unit = {}) {
                 Text("See all", fontSize = 11.sp, fontWeight = FontWeight.ExtraBold, color = Orchid, modifier = Modifier.clickable { go("upload") })
             }
             Column(Modifier.padding(horizontal = 16.dp)) {
-                FileChip("Q3-Report-final.pdf", "Project Phoenix · 2 h ago · shared with 8")
-                Spacer(Modifier.height(6.dp))
-                FileChip("brand-refresh.fig", "Personal · yesterday · preview ready")
-                Spacer(Modifier.height(6.dp))
-                FileChip("trip-photos.zip", "Family · Mon · 48 files")
+                if (DemoX.on.value) {
+                    FileChip("Q3-Report-final.pdf", "Project Phoenix · 2 h ago · shared with 8")
+                    Spacer(Modifier.height(6.dp))
+                    FileChip("brand-refresh.fig", "Personal · yesterday · preview ready")
+                    Spacer(Modifier.height(6.dp))
+                    FileChip("trip-photos.zip", "Family · Mon · 48 files")
+                } else {
+                    Text(
+                        "No files yet — anything you upload or receive lands here.",
+                        fontSize = 11.sp, color = Txt3, fontWeight = FontWeight.Bold
+                    )
+                }
             }
         }
     }
@@ -863,7 +878,12 @@ fun ProfileScreen(go: (String) -> Unit = {}) {
                     horizontalArrangement = Arrangement.spacedBy(28.dp),
                     verticalAlignment = Alignment.CenterVertically
                 ) {
-                    listOf("1,284" to "FRIENDS", "48.2k" to "FOLLOWERS", "312" to "POSTS").forEach { (num, label) ->
+                    val realFollowing = Store.following(ctx).size.toString()
+                    (if (DemoX.on.value)
+                        listOf("1,284" to "FRIENDS", "48.2k" to "FOLLOWERS", "312" to "POSTS")
+                    else
+                        listOf(realFollowing to "FOLLOWING", "0" to "FOLLOWERS", "0" to "POSTS")
+                    ).forEach { (num, label) ->
                         Column(
                             horizontalAlignment = Alignment.CenterHorizontally,
                             modifier = Modifier.clickable { go("followers") }
@@ -943,7 +963,23 @@ fun ProfileScreen(go: (String) -> Unit = {}) {
             }
         }
         item {
-            Column(Modifier.padding(horizontal = 14.dp)) {
+            if (!DemoX.on.value) {
+                Column(
+                    Modifier.fillMaxWidth().padding(horizontal = 40.dp, vertical = 30.dp),
+                    horizontalAlignment = Alignment.CenterHorizontally
+                ) {
+                    Text("\uD83D\uDCF8", fontSize = 34.sp)
+                    Spacer(Modifier.height(10.dp))
+                    Text("No posts yet", fontWeight = FontWeight.ExtraBold, fontSize = 14.sp, color = Ink)
+                    Spacer(Modifier.height(5.dp))
+                    Text(
+                        "Photos and posts you share will appear here.",
+                        fontSize = 11.sp, color = Txt3,
+                        textAlign = androidx.compose.ui.text.style.TextAlign.Center
+                    )
+                }
+            }
+            if (DemoX.on.value) Column(Modifier.padding(horizontal = 14.dp)) {
                 for (row in Mock.profileGrid.chunked(3)) {
                     Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(5.dp)) {
                         row.forEach { url ->
