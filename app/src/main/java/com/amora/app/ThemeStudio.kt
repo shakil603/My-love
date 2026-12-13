@@ -340,7 +340,7 @@ fun ThemeScreen(onBack: () -> Unit) {
                     .padding(vertical = 14.dp),
                 contentAlignment = Alignment.Center
             ) {
-                Text("Reset to Amora default", fontSize = 12.sp, fontWeight = FontWeight.ExtraBold, color = Rose)
+                Text("Reset to Orbit default", fontSize = 12.sp, fontWeight = FontWeight.ExtraBold, color = Rose)
             }
         }
     }

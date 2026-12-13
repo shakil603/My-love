@@ -307,7 +307,7 @@ private data class Evt(val day: String, val month: String, val title: String, va
 fun EventsScreen(onBack: () -> Unit) {
     val events = listOf(
         Evt("14", "NOV", "Design & Chill — Dhaka meetup", "Gulshan Social House · 6:30 PM", "48 going"),
-        Evt("21", "NOV", "Amora Creators Live Q&A", "Online · Amora Live", "1.2k going"),
+        Evt("21", "NOV", "Orbit Creators Live Q&A", "Online · Orbit Live", "1.2k going"),
         Evt("28", "NOV", "Weekend hiking — Sajek trail", "Meet at Khagrachari point", "23 going"),
         Evt("05", "DEC", "Open-source sprint · Phoenix", "Hub71 cowork · all day", "16 going")
     )

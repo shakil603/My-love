@@ -14,9 +14,9 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.toArgb
 
 /* ---------- Default brand palette ---------- */
-val DefRose = Color(0xFFFF4D6D)
-val DefOrchid = Color(0xFFC13BFF)
-val DefViolet = Color(0xFF7B2CFF)
+val DefRose = Color(0xFFFF7A3D)
+val DefOrchid = Color(0xFFF5426E)
+val DefViolet = Color(0xFFB5179E)
 
 /* ---------- Screenshot / screen-record protection (FLAG_SECURE) ---------- */
 object DemoX { val on = mutableStateOf(false) }
@@ -120,7 +120,7 @@ val NightGradient: Brush get() = Brush.verticalGradient(listOf(Color(0xFF1A0B2E)
 val VaultGradient: Brush get() = Brush.linearGradient(listOf(Color(0xFF17122B), Color(0xFF372A5E)))
 
 @Composable
-fun AmoraTheme(content: @Composable () -> Unit) {
+fun OrbitTheme(content: @Composable () -> Unit) {
     ThemeX.systemDark.value = isSystemInDarkTheme()
     val scheme = if (ThemeX.dark) darkColorScheme(
         primary = Orchid, secondary = Rose, tertiary = Violet,
