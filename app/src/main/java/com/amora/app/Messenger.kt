@@ -603,7 +603,7 @@ fun ConversationScreen(chatId: String, onBack: () -> Unit, go: (String) -> Unit 
                                         val dm = ctx.getSystemService(android.app.DownloadManager::class.java)
                                         val req = android.app.DownloadManager.Request(android.net.Uri.parse(pm.image))
                                             .setNotificationVisibility(android.app.DownloadManager.Request.VISIBILITY_VISIBLE_NOTIFY_COMPLETED)
-                                            .setDestinationInExternalPublicDir(android.os.Environment.DIRECTORY_DOWNLOADS, "amora-photo.jpg")
+                                            .setDestinationInExternalPublicDir(android.os.Environment.DIRECTORY_DOWNLOADS, "orbit-photo.jpg")
                                         dm.enqueue(req)
                                         android.widget.Toast.makeText(ctx, "Downloading to Downloads folder…", android.widget.Toast.LENGTH_SHORT).show()
                                     } else {

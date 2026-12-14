@@ -242,7 +242,7 @@ fun FeedScreen(go: (String) -> Unit = {}) {
                     .padding(horizontal = 20.dp, vertical = 12.dp),
                 verticalAlignment = Alignment.CenterVertically
             ) {
-                Text("amora", fontSize = 24.sp, fontWeight = FontWeight.ExtraBold, color = Orchid)
+                Text("Orbit", fontSize = 24.sp, fontWeight = FontWeight.ExtraBold, color = Orchid)
                 Spacer(Modifier.weight(1f))
                 Icon(Icons.Filled.PlayArrow, null, tint = Ink, modifier = Modifier.clickable { go("reels") })
                 Spacer(Modifier.width(16.dp))
@@ -394,7 +394,7 @@ fun PostCard(post: Post, go: (String) -> Unit = {}) {
                                         .setNotificationVisibility(android.app.DownloadManager.Request.VISIBILITY_VISIBLE_NOTIFY_COMPLETED)
                                         .setDestinationInExternalPublicDir(
                                             android.os.Environment.DIRECTORY_DOWNLOADS,
-                                            "amora-${post.author.replace(" ", "-").lowercase()}.jpg"
+                                            "orbit-${post.author.replace(" ", "-").lowercase()}.jpg"
                                         )
                                     dm.enqueue(req)
                                     android.widget.Toast.makeText(dctx, "Downloading to Downloads folder…", android.widget.Toast.LENGTH_SHORT).show()
