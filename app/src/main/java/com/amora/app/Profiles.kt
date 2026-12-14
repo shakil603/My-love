@@ -380,11 +380,12 @@ fun EditProfileScreen(onBack: () -> Unit) {
             Store.set(ctx, "pavatar", avatar)
         }
     }
-    var name by remember { mutableStateOf(Store.get(ctx, "pname", "Shakil Rahman")) }
-    var handle by remember { mutableStateOf(Store.get(ctx, "phandle", "@shakil")) }
-    var bio by remember { mutableStateOf(Store.get(ctx, "pbio", "Builder of Orbit · dreaming big from Mymensingh \uD83C\uDF0C")) }
-    var work by remember { mutableStateOf(Store.get(ctx, "pwork", "Founder · Orbit")) }
-    var location by remember { mutableStateOf(Store.get(ctx, "ploc", "Mymensingh, Bangladesh")) }
+    val authU0 = remember { Store.get(ctx, "auth_user", "") }
+    var name by remember { mutableStateOf(Store.get(ctx, "pname", if (authU0.isNotBlank()) authU0.replaceFirstChar { it.uppercase() } else "")) }
+    var handle by remember { mutableStateOf(Store.get(ctx, "phandle", if (authU0.isNotBlank()) "@$authU0" else "")) }
+    var bio by remember { mutableStateOf(Store.get(ctx, "pbio", "")) }
+    var work by remember { mutableStateOf(Store.get(ctx, "pwork", "")) }
+    var location by remember { mutableStateOf(Store.get(ctx, "ploc", "")) }
     Column(Modifier.fillMaxSize().background(Paper)) {
         ScreenHeader(androidx.compose.ui.res.stringResource(R.string.edit_profile), onBack)
         Column(

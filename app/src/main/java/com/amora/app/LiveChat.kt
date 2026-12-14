@@ -198,7 +198,7 @@ fun LiveHubScreen(onBack: () -> Unit, go: (String) -> Unit) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     TextField(
                         value = code, onValueChange = { code = it },
-                        placeholder = { Text("Room code, e.g. shakil123", fontSize = 12.sp, color = Txt3) },
+                        placeholder = { Text("Room code, e.g. room123", fontSize = 12.sp, color = Txt3) },
                         modifier = Modifier.weight(1f).clip(RoundedCornerShape(14.dp)),
                         colors = TextFieldDefaults.colors(
                             focusedContainerColor = Cloud, unfocusedContainerColor = Cloud,
