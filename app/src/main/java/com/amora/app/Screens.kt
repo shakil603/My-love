@@ -716,9 +716,10 @@ fun SpacesScreen(go: (String) -> Unit = {}) {
 @Composable
 fun ProfileScreen(go: (String) -> Unit = {}) {
     val ctx = androidx.compose.ui.platform.LocalContext.current
-    val pname = remember { Store.get(ctx, "pname", "Shakil Rahman") }
-    val phandle = remember { Store.get(ctx, "phandle", "@shakil") }
-    val ploc = remember { Store.get(ctx, "ploc", "Mymensingh, Bangladesh") }
+    val authU = remember { Store.get(ctx, "auth_user", "") }
+    val pname = remember { Store.get(ctx, "pname", if (authU.isNotBlank()) authU.replaceFirstChar { it.uppercase() } else "You") }
+    val phandle = remember { Store.get(ctx, "phandle", if (authU.isNotBlank()) "@$authU" else "") }
+    val ploc = remember { Store.get(ctx, "ploc", "") }
     LazyColumn(Modifier.fillMaxSize(), contentPadding = androidx.compose.foundation.layout.PaddingValues(bottom = 20.dp)) {
         item {
             var banner by remember { androidx.compose.runtime.mutableStateOf(Store.get(ctx, "pbanner", "")) }
@@ -838,7 +839,11 @@ fun ProfileScreen(go: (String) -> Unit = {}) {
                     Spacer(Modifier.width(6.dp))
                     Icon(Icons.Filled.Verified, null, tint = Sky, modifier = Modifier.size(17.dp))
                 }
-                Text("$phandle · $ploc", fontSize = 12.sp, color = Txt2, fontWeight = FontWeight.Medium)
+                Text(
+                    listOf(phandle, ploc).filter { it.isNotBlank() }.joinToString(" · ")
+                        .ifBlank { "Add your details in Edit profile" },
+                    fontSize = 12.sp, color = Txt2, fontWeight = FontWeight.Medium
+                )
                 Spacer(Modifier.height(6.dp))
                 Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                     val privP = Store.get(ctx, "priv_profile", "Public")

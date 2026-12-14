@@ -1061,7 +1061,9 @@ fun CommentsScreen(onBack: () -> Unit) {
     var input by remember { mutableStateOf("") }
     Column(Modifier.fillMaxSize().background(Paper).statusBarsPadding().navigationBarsPadding()) {
         val ctx = androidx.compose.ui.platform.LocalContext.current
-        val myName = remember { Store.get(ctx, "pname", "Shakil Rahman") }
+        val myName = remember {
+            Store.get(ctx, "pname", Store.get(ctx, "auth_user", "").replaceFirstChar { it.uppercase() }.ifBlank { "You" })
+        }
         val comments = remember { androidx.compose.runtime.mutableStateListOf<Triple<String, String, Pair<String, String>>>().apply {
             if (DemoX.on.value) addAll(listOf(
                 Triple("Rafi Ahmed", "This light is unreal \uD83D\uDE0D Which lens did you use?", "2 h · ❤ 48" to "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=200"),
@@ -1156,8 +1158,9 @@ fun CommentsScreen(onBack: () -> Unit) {
 @Composable
 fun SettingsScreen(onBack: () -> Unit, onSafety: () -> Unit, onLanguage: () -> Unit = {}, onSignOut: () -> Unit = {}, onEdit: () -> Unit = {}, onTheme: () -> Unit = {}) {
     val sctx = androidx.compose.ui.platform.LocalContext.current
-    val sname = remember { Store.get(sctx, "pname", "Shakil Rahman") }
-    val shandle = remember { Store.get(sctx, "phandle", "@shakil") }
+    val sauthU = remember { Store.get(sctx, "auth_user", "") }
+    val sname = remember { Store.get(sctx, "pname", if (sauthU.isNotBlank()) sauthU.replaceFirstChar { it.uppercase() } else "You") }
+    val shandle = remember { Store.get(sctx, "phandle", if (sauthU.isNotBlank()) "@$sauthU" else "") }
     LazyColumn(Modifier.fillMaxSize().background(Cloud).statusBarsPadding(), contentPadding = PaddingValues(bottom = 24.dp)) {
         item { ScreenHeader(androidx.compose.ui.res.stringResource(R.string.settings), onBack) }
         item {
