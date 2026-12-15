@@ -265,9 +265,35 @@ fun AuthScreen(
                 modifier = Modifier.clickable { signup = !signup; error = ""; restoreUser = "" }
             )
         }
-        Spacer(Modifier.height(20.dp))
+        Spacer(Modifier.height(14.dp))
+        val restoreLauncher = androidx.activity.compose.rememberLauncherForActivityResult(
+            androidx.activity.result.contract.ActivityResultContracts.OpenDocument()
+        ) { uri ->
+            if (uri != null) {
+                try {
+                    val json = ctx.contentResolver.openInputStream(uri)?.bufferedReader()?.use { it.readText() } ?: ""
+                    if (Store.importAll(ctx, json)) {
+                        android.widget.Toast.makeText(ctx, "Backup restored ✓ — accounts are back", android.widget.Toast.LENGTH_LONG).show()
+                        if (Store.get(ctx, "auth_user", "").isNotEmpty()) onLoggedIn()
+                    } else {
+                        android.widget.Toast.makeText(ctx, "That file is not a valid Orbit backup", android.widget.Toast.LENGTH_LONG).show()
+                    }
+                } catch (_: Exception) {}
+            }
+        }
         Text(
-            "Accounts are saved on this device. Deleting an account never erases it —\nlog in again anytime and tap Restore.",
+            "\uD83D\uDCE6  Restore from backup file",
+            fontSize = 12.sp, color = Orchid, fontWeight = FontWeight.ExtraBold,
+            modifier = Modifier
+                .align(Alignment.CenterHorizontally)
+                .clip(RoundedCornerShape(50))
+                .border(1.5.dp, Orchid, RoundedCornerShape(50))
+                .clickable { restoreLauncher.launch(arrayOf("application/json", "text/*", "*/*")) }
+                .padding(horizontal = 18.dp, vertical = 10.dp)
+        )
+        Spacer(Modifier.height(16.dp))
+        Text(
+            "Accounts are saved on this device and survive app updates. Deleting an account never erases it —\nlog in again anytime and tap Restore. Use the backup file to move to a new phone.",
             fontSize = 10.sp, color = Txt3, lineHeight = 15.sp,
             modifier = Modifier.align(Alignment.CenterHorizontally).padding(bottom = 20.dp)
         )

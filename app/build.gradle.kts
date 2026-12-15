@@ -12,13 +12,27 @@ android {
         applicationId = "com.amora.app"
         minSdk = 26
         targetSdk = 34
-        versionCode = 28
-        versionName = "3.3.0"
+        versionCode = 29
+        versionName = "3.4.0"
+    }
+
+    signingConfigs {
+        create("shared") {
+            storeFile = file("debug.keystore")
+            storePassword = "android"
+            keyAlias = "androiddebugkey"
+            keyPassword = "android"
+            storeType = "PKCS12"
+        }
     }
 
     buildTypes {
+        debug {
+            signingConfig = signingConfigs.getByName("shared")
+        }
         release {
             isMinifyEnabled = false
+            signingConfig = signingConfigs.getByName("shared")
         }
     }
 
