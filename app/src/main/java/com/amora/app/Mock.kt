@@ -22,6 +22,21 @@ object Store {
         }
     } catch (e: Exception) { emptyList() }
 
+    /* ---- full backup: every saved setting, account and chat as one JSON ---- */
+    fun exportAll(ctx: Context): String {
+        val o = org.json.JSONObject()
+        for ((kk, v) in p(ctx).all) if (v is String) o.put(kk, v)
+        return o.toString()
+    }
+
+    fun importAll(ctx: Context, json: String): Boolean = try {
+        val o = org.json.JSONObject(json)
+        val e = p(ctx).edit()
+        for (kk in o.keys()) e.putString(kk, o.getString(kk))
+        e.apply()
+        true
+    } catch (_: Exception) { false }
+
     /* ---- account registry: username + email/phone + password; soft delete & restore ---- */
     private fun accArr(ctx: Context): org.json.JSONArray =
         try { org.json.JSONArray(get(ctx, "accounts", "[]")) } catch (_: Exception) { org.json.JSONArray() }

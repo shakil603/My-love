@@ -1269,6 +1269,35 @@ fun SettingsScreen(onBack: () -> Unit, onSafety: () -> Unit, onLanguage: () -> U
                 WhiteCard {
                     val authUser = Store.get(sctx, "auth_user", "")
                     var armDelete by remember { mutableStateOf(false) }
+                    val backupLauncher = rememberLauncherForActivityResult(
+                        androidx.activity.result.contract.ActivityResultContracts.CreateDocument("application/json")
+                    ) { uri ->
+                        if (uri != null) {
+                            try {
+                                sctx.contentResolver.openOutputStream(uri)?.use {
+                                    it.write(Store.exportAll(sctx).toByteArray())
+                                }
+                                android.widget.Toast.makeText(sctx, "Backup saved ✓ — keep this file to restore accounts anytime", android.widget.Toast.LENGTH_LONG).show()
+                            } catch (_: Exception) {
+                                android.widget.Toast.makeText(sctx, "Could not write backup", android.widget.Toast.LENGTH_SHORT).show()
+                            }
+                        }
+                    }
+                    Row(
+                        Modifier.fillMaxWidth().clickable { backupLauncher.launch("orbit-backup.json") }.padding(vertical = 10.dp),
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        Box(
+                            Modifier.size(36.dp).clip(RoundedCornerShape(12.dp)).background(Cloud),
+                            contentAlignment = Alignment.Center
+                        ) { Icon(Icons.Filled.Download, null, tint = Orchid, modifier = Modifier.size(17.dp)) }
+                        Spacer(Modifier.width(11.dp))
+                        Column(Modifier.weight(1f)) {
+                            Text("Backup everything to file", fontWeight = FontWeight.ExtraBold, fontSize = 12.sp)
+                            Text("Accounts, profile, settings & chats — restore after any reinstall", fontSize = 10.sp, color = Txt3)
+                        }
+                        Text("›", color = Txt3, fontSize = 18.sp)
+                    }
                     Row(Modifier.fillMaxWidth().padding(vertical = 10.dp), verticalAlignment = Alignment.CenterVertically) {
                         Box(
                             Modifier.size(36.dp).clip(RoundedCornerShape(12.dp)).background(Cloud),
