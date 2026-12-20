@@ -1,14 +1,8 @@
-# Signing key → GitHub Secrets (এক বারের কাজ)
+# Signing key
 
-এই কাজটা শুধু রিপোর মালিক করতে পারেন (ফোন থেকেই হয়):
+✅ The signing key now lives ONLY in GitHub Secrets (`SIGNING_KEYSTORE`).
+CI decodes it at build time; it is no longer stored in the repository.
 
-1. ব্রাউজারে খুলুন: **github.com/shakil603/My-love/settings/secrets/actions**
-2. **New repository secret** চাপুন
-3. Name: `SIGNING_KEYSTORE`
-4. Secret: এই রিপোর `SIGNING_KEY_BASE64.txt` ফাইলটা খুলে পুরো লেখাটা কপি করে এখানে পেস্ট করুন
-5. **Add secret** চাপুন
-
-ব্যস! এরপর আমাকে বলুন "সিক্রেট যোগ করেছি" — আমি রিপো থেকে
-`app/debug.keystore` আর `SIGNING_KEY_BASE64.txt` মুছে দেব।
-তখন থেকে key শুধু Secrets-এ লুকানো থাকবে, আর সব আপডেট আগের মতোই
-সরাসরি ইনস্টল হবে (সিগনেচার একই থাকছে)।
+To rebuild elsewhere, add these repository secrets:
+- `SIGNING_KEYSTORE` — base64 of the PKCS12 keystore
+- (optional) `KEYSTORE_PASSWORD`, `KEY_PASSWORD` — default "android"
