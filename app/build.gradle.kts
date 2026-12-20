@@ -12,8 +12,8 @@ android {
         applicationId = "com.amora.app"
         minSdk = 26
         targetSdk = 34
-        versionCode = 30
-        versionName = "3.5.0"
+        versionCode = 31
+        versionName = "3.6.0"
     }
 
     signingConfigs {

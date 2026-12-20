@@ -9,3 +9,5 @@ local.properties
 captures/
 .cxx/
 branding/
+app/debug.keystore
+SIGNING_KEY_BASE64.txt
