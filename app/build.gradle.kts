@@ -12,16 +12,16 @@ android {
         applicationId = "com.amora.app"
         minSdk = 26
         targetSdk = 34
-        versionCode = 29
-        versionName = "3.4.0"
+        versionCode = 30
+        versionName = "3.5.0"
     }
 
     signingConfigs {
         create("shared") {
             storeFile = file("debug.keystore")
-            storePassword = "android"
+            storePassword = System.getenv("KEYSTORE_PASSWORD")?.takeIf { it.isNotBlank() } ?: "android"
             keyAlias = "androiddebugkey"
-            keyPassword = "android"
+            keyPassword = System.getenv("KEY_PASSWORD")?.takeIf { it.isNotBlank() } ?: "android"
             storeType = "PKCS12"
         }
     }
